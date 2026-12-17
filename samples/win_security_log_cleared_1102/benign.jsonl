@@ -1,0 +1,2 @@
+{"EventID": 4624, "Computer": "WS01", "User": "LAB\\alice", "LogonType": 3, "Channel": "Security"}
+{"EventID": 4634, "Computer": "WS01", "User": "LAB\\alice", "LogonType": 3, "Channel": "Security"}

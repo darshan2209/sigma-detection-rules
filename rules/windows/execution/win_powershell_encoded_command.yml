@@ -1,0 +1,30 @@
+title: PowerShell Encoded Command Execution
+id: 45176e22-d1c5-45fd-b4ce-ff50e6fb0b7b
+status: test
+description: Detects PowerShell started with an encoded command switch (-enc, -EncodedCommand or -ec), a common way to hide the actual script content in the command line.
+references:
+    - https://attack.mitre.org/techniques/T1059/001/
+author: darshan2209
+date: 2026/12/17
+logsource:
+    product: windows
+    category: process_creation
+    service: sysmon
+detection:
+    selection_img:
+        Image|endswith:
+            - '\powershell.exe'
+            - '\pwsh.exe'
+    selection_cmd:
+        CommandLine|contains:
+            -  -enc 
+            -  -EncodedCommand 
+            -  -ec 
+    condition: selection_img and selection_cmd
+falsepositives:
+    - Software installers and management tools that pass encoded commands to PowerShell
+    - Authorised administrative scripts using -EncodedCommand
+level: medium
+tags:
+    - attack.execution
+    - attack.t1059.001

@@ -1,0 +1,29 @@
+title: Suspicious Access to LSASS Process Memory
+id: 719aee2e-2591-4a02-86b1-7feb1339e29e
+status: test
+description: Detects a process opening the LSASS process with access rights commonly used to read its memory (Sysmon Event ID 10, ProcessAccess), which is a precursor to credential dumping from LSASS memory.
+references:
+    - https://attack.mitre.org/techniques/T1003/001/
+author: darshan2209
+date: 2026/12/17
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection:
+        EventID: 10
+        TargetImage|endswith: '\lsass.exe'
+        GrantedAccess:
+            - '0x1010'
+            - '0x1410'
+            - '0x1438'
+            - '0x143a'
+            - '0x1fffff'
+    condition: selection
+falsepositives:
+    - Antivirus and EDR products that legitimately inspect LSASS
+    - Windows Error Reporting and authorised debuggers
+level: high
+tags:
+    - attack.credential_access
+    - attack.t1003.001

@@ -1,0 +1,24 @@
+title: Possible Pass-the-Hash Logon (Type 9 NTLM, Event 4624)
+id: 5ceeecee-fccb-449e-89df-ea9159a53dda
+status: test
+description: Detects a successful logon (Event ID 4624) with Logon Type 9 (NewCredentials) using NTLM authentication. This pattern is associated with pass-the-hash and explicit-credential logons, and needs context about the source workstation and account.
+references:
+    - https://attack.mitre.org/techniques/T1550/002/
+author: darshan2209
+date: 2026/12/17
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4624
+        LogonType: 9
+        AuthenticationPackageName: NTLM
+    condition: selection
+falsepositives:
+    - runas /netonly and other legitimate explicit-credential logons by administrators
+    - Some remote administration tools that use NewCredentials logons
+level: medium
+tags:
+    - attack.lateral_movement
+    - attack.t1550.002

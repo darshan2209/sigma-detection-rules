@@ -1,0 +1,30 @@
+title: Rundll32 With Suspicious Command Line
+id: c64b9a64-a213-4d0c-80ed-90d396134386
+status: test
+description: Detects rundll32.exe invoked with indicators such as a JavaScript URI, an HTTP URL or an unusual DLL export pattern, which can indicate proxy execution through a signed Windows binary.
+references:
+    - https://attack.mitre.org/techniques/T1218/011/
+author: darshan2209
+date: 2026/12/17
+logsource:
+    product: windows
+    category: process_creation
+    service: sysmon
+detection:
+    selection_img:
+        Image|endswith: '\rundll32.exe'
+    selection_cmd:
+        CommandLine|contains:
+            - 'javascript:'
+            - 'http:'
+            - 'https:'
+            - ',DllRegisterServer'
+            -  -sta 
+    condition: selection_img and selection_cmd
+falsepositives:
+    - Legitimate installers calling rundll32 with documented exports
+    - Printer and shell extension registrations
+level: medium
+tags:
+    - attack.defense_evasion
+    - attack.t1218.011

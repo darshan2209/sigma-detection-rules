@@ -1,0 +1,27 @@
+title: Vssadmin Delete Shadow Copies
+id: 170d5255-37f3-4c03-9a23-2616e3248be5
+status: test
+description: Detects vssadmin.exe deleting volume shadow copies. This is frequently done before ransomware encryption to prevent recovery from local snapshots.
+references:
+    - https://attack.mitre.org/techniques/T1490/
+author: darshan2209
+date: 2026/12/17
+logsource:
+    product: windows
+    category: process_creation
+    service: sysmon
+detection:
+    selection_img:
+        Image|endswith: '\vssadmin.exe'
+    selection_cmd:
+        CommandLine|contains:
+            - Delete Shadows
+            - delete shadows
+    condition: selection_img and selection_cmd
+falsepositives:
+    - Administrators removing old shadow copies during storage maintenance
+    - Backup software managing snapshots
+level: high
+tags:
+    - attack.impact
+    - attack.t1490

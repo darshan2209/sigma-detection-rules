@@ -1,0 +1,1 @@
+{"EventID": 1, "Image": "C:\\Windows\\System32\\vssadmin.exe", "CommandLine": "vssadmin.exe Delete Shadows /all /quiet", "User": "LAB\\bob"}

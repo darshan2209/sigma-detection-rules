@@ -1,0 +1,2 @@
+{"EventID": 10, "SourceImage": "C:\\Users\\Public\\mimikatz.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1010", "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll"}
+{"EventID": 10, "SourceImage": "C:\\Users\\Public\\procdump.exe", "TargetImage": "C:\\Windows\\System32\\lsass.exe", "GrantedAccess": "0x1fffff", "CallTrace": "C:\\Windows\\SYSTEM32\\ntdll.dll"}

@@ -1,0 +1,28 @@
+title: Certutil Used To Download A File
+id: d4e9282d-ffca-4bf0-b5f8-6e10f0bac139
+status: test
+description: Detects certutil.exe used with the urlcache switch or a URL argument, a known way to download files using a signed Windows utility.
+references:
+    - https://attack.mitre.org/techniques/T1105/
+author: darshan2209
+date: 2026/12/17
+logsource:
+    product: windows
+    category: process_creation
+    service: sysmon
+detection:
+    selection_img:
+        Image|endswith: '\certutil.exe'
+    selection_cmd:
+        CommandLine|contains:
+            - -urlcache
+            - -URLCache
+            - http://
+            - https://
+    condition: selection_img and selection_cmd
+falsepositives:
+    - Administrators legitimately fetching a certificate or CRL with certutil
+level: medium
+tags:
+    - attack.command_and_control
+    - attack.t1105

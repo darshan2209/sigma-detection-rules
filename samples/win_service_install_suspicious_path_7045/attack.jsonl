@@ -1,0 +1,2 @@
+{"EventID": 7045, "ServiceName": "UpdaterSvc", "ImagePath": "C:\\Users\\Public\\svc.exe", "ServiceType": "user mode service", "StartType": "auto start", "AccountName": "LocalSystem"}
+{"EventID": 7045, "ServiceName": "Helper", "ImagePath": "C:\\Users\\alice\\AppData\\Local\\Temp\\helper.exe", "ServiceType": "user mode service", "StartType": "auto start", "AccountName": "LocalSystem"}

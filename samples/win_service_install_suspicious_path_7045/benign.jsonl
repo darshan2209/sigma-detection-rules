@@ -1,0 +1,1 @@
+{"EventID": 7045, "ServiceName": "Vendor Agent", "ImagePath": "C:\\Program Files\\Vendor\\agent.exe", "ServiceType": "user mode service", "StartType": "auto start", "AccountName": "LocalSystem"}

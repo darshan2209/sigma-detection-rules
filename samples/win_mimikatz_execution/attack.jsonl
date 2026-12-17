@@ -1,0 +1,2 @@
+{"EventID": 1, "Image": "C:\\Users\\Public\\mimikatz.exe", "CommandLine": "mimikatz.exe sekurlsa::logonpasswords exit", "User": "LAB\\attacker", "Computer": "WS01"}
+{"EventID": 1, "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell.exe -Command Invoke-Expression; sekurlsa::logonpasswords", "User": "LAB\\attacker", "Computer": "WS01"}

@@ -1,0 +1,29 @@
+title: Service Installed From Suspicious Path (Event 7045)
+id: c1f2c884-dee9-4a44-995b-e5a59b37f683
+status: test
+description: Detects a new service installed (Windows System log Event ID 7045) whose image path points to a user-writable or temporary location, or invokes a script interpreter, rather than a normal program directory.
+references:
+    - https://attack.mitre.org/techniques/T1543/003/
+author: darshan2209
+date: 2026/12/17
+logsource:
+    product: windows
+    service: system
+detection:
+    selection_eid:
+        EventID: 7045
+    selection_path:
+        ImagePath|contains:
+            - '\Temp\'
+            - '\AppData\'
+            - '\Users\Public\'
+            - powershell
+            - '%TEMP%'
+    condition: selection_eid and selection_path
+falsepositives:
+    - Portable or poorly packaged legitimate software installing a service from a temporary folder
+level: high
+tags:
+    - attack.persistence
+    - attack.privilege_escalation
+    - attack.t1543.003

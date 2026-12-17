@@ -1,0 +1,27 @@
+title: Whoami With Sensitive Discovery Switches
+id: 16ed8cbd-bf4b-4c77-bc91-e40e5e46f0ff
+status: test
+description: Detects whoami.exe run with switches that enumerate group membership, privileges or all identity information (/groups, /priv, /all). A single whoami without switches is common for administrators, so this rule requires one of those switches.
+references:
+    - https://attack.mitre.org/techniques/T1033/
+author: darshan2209
+date: 2026/12/17
+logsource:
+    product: windows
+    category: process_creation
+    service: sysmon
+detection:
+    selection_img:
+        Image|endswith: '\whoami.exe'
+    selection_cmd:
+        CommandLine|contains:
+            - /groups
+            - /priv
+            - /all
+    condition: selection_img and selection_cmd
+falsepositives:
+    - Administrators and support staff checking group membership or privileges
+level: low
+tags:
+    - attack.discovery
+    - attack.t1033

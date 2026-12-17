@@ -1,0 +1,2 @@
+{"EventID": 4624, "LogonType": 10, "AuthenticationPackageName": "NTLM", "TargetUserName": "alice", "WorkstationName": "WS02", "IpAddress": "192.168.1.60"}
+{"EventID": 4624, "LogonType": 9, "AuthenticationPackageName": "Kerberos", "TargetUserName": "alice", "WorkstationName": "WS02", "IpAddress": "192.168.1.60"}

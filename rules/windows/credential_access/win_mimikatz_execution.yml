@@ -1,0 +1,30 @@
+title: Mimikatz Credential Dumping Command Line
+id: bb8e068d-36ec-4cfd-ab65-2c1562614f59
+status: test
+description: Detects execution of Mimikatz or use of its credential dumping modules such as sekurlsa::logonpasswords in the process command line, as captured by Sysmon process creation events.
+references:
+    - https://attack.mitre.org/techniques/T1003/001/
+author: darshan2209
+date: 2026/12/17
+logsource:
+    product: windows
+    category: process_creation
+    service: sysmon
+detection:
+    selection_img:
+        Image|endswith: '\mimikatz.exe'
+    selection_cmd:
+        CommandLine|contains:
+            - sekurlsa::logonpasswords
+            - sekurlsa::wdigest
+            - dpapi::
+            - vault::cred
+            - lsadump::sam
+    condition: selection_img or selection_cmd
+falsepositives:
+    - Legitimate red team exercises authorised by the organisation
+    - Credential auditing tools with similar module names
+level: high
+tags:
+    - attack.credential_access
+    - attack.t1003.001

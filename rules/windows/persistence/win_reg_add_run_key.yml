@@ -1,0 +1,28 @@
+title: Registry Run Key Persistence Via Reg Add
+id: de9fc275-607a-4899-905d-9666fa57b52d
+status: test
+description: Detects reg.exe adding a value under the Windows Run or RunOnce registry keys, which causes a program to start at logon.
+references:
+    - https://attack.mitre.org/techniques/T1547/001/
+author: darshan2209
+date: 2026/12/17
+logsource:
+    product: windows
+    category: process_creation
+    service: sysmon
+detection:
+    selection_img:
+        Image|endswith: '\reg.exe'
+    selection_run:
+        CommandLine|contains:
+            - \CurrentVersion\Run
+            - \CurrentVersion\RunOnce
+    selection_add:
+        CommandLine|contains:  add 
+    condition: selection_img and selection_run and selection_add
+falsepositives:
+    - Software installers and administrators setting legitimate autostart entries
+level: medium
+tags:
+    - attack.persistence
+    - attack.t1547.001
